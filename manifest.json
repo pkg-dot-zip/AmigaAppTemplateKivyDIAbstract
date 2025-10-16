@@ -1,11 +1,11 @@
 {
   "services": {
-    "TEMPLATE_NAME": {
-      "name": "TEMPLATE_NAME",
+    "AMIGA_APP_TEMPLATE_KIVY_DI_ABSTRACT": {
+      "name": "AMIGA_APP_TEMPLATE_KIVY_DI_ABSTRACT",
       "type": "app",
-      "exec_cmd": "/mnt/managed_home/farm-ng-user-YOUR_USER_HERE/YOUR-REPOSITORY-NAME/entry.sh",
-      "display_name": "APP NAME",
-      "autostart": false
+      "exec_cmd": "/mnt/managed_home/farm-ng-user-YOUR_USER_HERE/YOUR_FOLDER_NAME/entry.sh",
+      "display_name": "My App",
+      "autostart": true
     }
   }
 }
