@@ -42,7 +42,7 @@ upload_using_rsync() {
     local source_folder="$1"
     local dest_path="$2"
 
-    rsync -avz --update "$source_folder/" "$SFTP_USER@$SFTP_IP:$dest_path"
+    rsync -avz --update --exclude 'venv' --exclude '.venv' "$source_folder/" "$SFTP_USER@$SFTP_IP:$dest_path"
 }
 
 # Function to execute install.sh on the SFTP server
@@ -69,5 +69,8 @@ EOF
 install_rsync
 init_folder "$DEST_PATH"
 upload_using_rsync "$SOURCE_FOLDER" "$DEST_PATH"
+
+# If you want to force execute with a broken manifest you can uncomment the execute_entry_script and comment out the execute_install_script.
+
 #execute_install_script "$DEST_PATH"
 execute_entry_script "$DEST_PATH"
