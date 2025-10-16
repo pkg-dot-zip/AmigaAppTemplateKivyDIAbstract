@@ -9,9 +9,9 @@ class ConfigHandler(IConfigHandler):
         self.logger = logger
 
     def apply_config(self):
+        self.__apply_kivy()
         self.__apply_modules()
         self.__apply_graphics()
-        self.__apply_kivy()
         self.__apply_input()
         self.__apply_post_proc()
         self.__apply_widgets()
@@ -31,6 +31,12 @@ class ConfigHandler(IConfigHandler):
 
     def __apply_kivy(self):
         """Applies all Kivy settings under the self-named Kivy setting."""
+        # Logger settings first (for obvious reasons).
+        Config.set("kivy", "log_enable", True)
+        Config.set("kivy", "log_dir", "dev_logs")
+        Config.set("kivy", "log_name", "kivy_%y-%m-%d_%_.txt")
+        Config.set("kivy", "log_maxfiles", 100)
+
         self.logger.info("Applying kivy configuration.")
         Config.set("kivy", "keyboard_mode", "systemanddock")
 
