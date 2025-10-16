@@ -20,10 +20,6 @@ class BaseApp(IApp, ABC, kivy.app.App):
         """Adds a task to the task execution list."""
         self.tasks.append(task)
 
-    def remove_task(self, task: ITask):
-        """Removes a task from the task execution list. Must be done before task execution starts."""
-        self.tasks.remove(task)
-
     @abstractmethod
     def init_tasks(self):
         """Initializes the task list by making the appropriate add_task() and remove_task() calls."""
